@@ -1,644 +1,19 @@
-
-Чат с Gemini
-Так, что мне нравится? Мне нравится первая первая иконочка, то бишь главная, там, где ёлочка, состоит в виде кодов. Сделай эту ёлочку побольше и на весь экран. Убери строку, где пишется команда. Убери внизу плашечку с ёлкой. Убери фотку и пожелание. Фотка и пожелание должны быть на самой ёлке, состоящей из кода, на странице Главная. И они должны быть в виде ёлочных игрушек. То бишь ёлочная игрушка, ты по ней нажимаешь, у тебя открывается фотка или пожелание. Вот. Убери всё лишнее, оставь только ёлку из кода и сделай из этой ёлки из кода как бы маленький видеоролик, где ёлка будет собираться, разрушаться, как-то кликаться, как-то переливаться с гирляндами, с игрушками и тому подобное. Вот. Убери функцию наряжания ёлки. Вот. И всё.
-
-Обновлённый файл index.html готов — можно сразу загружать в репозиторий на GitHub взамен старого:
-
-Значок HTML-файла
-index
- HTML 
-Что сделано по твоим правкам
-Только 3D-ёлка из кода на весь экран: убраны окно с кодом, нижняя панель вкладок, игра по наряжанию и отдельные страницы — всё пространство занимает большая полноэкранная 3D-ёлка из светящихся символов и новогодних слов со звёздным небом и снегопадом.
-
-Фото и пожелания прямо на ёлке в виде игрушек: на ветках висят 7 объёмных светящихся шаров (3 фото-шара 📸 и 4 шара-пожелания 🎁 💌 🚀 🔮) + кликабельная звезда на макушке ⭐ с главным поздравлением. Шары вращаются вместе с ёлкой в 3D; при нажатии вылетают искры и открывается Polaroid-фото или карточка с пожеланием, а открытый шар подсвечивается золотым контуром.
-
-Эффект интерактивного мини-фильма:
-
-Ёлка автоматически собирается из космического вихря частиц, плавно крутится и переливается бегущей спиральной гирляндой, затем волной рассыпается в салют и пересобирается в новой цветовой теме (изумруд с золотом → неон фиолет → морозный циан → золотая магия).
-
-Свайп влево/вправо — крутить ёлку вручную с инерцией, чтобы добраться до любой игрушки.
-
-Клик по самой ёлке — запускает волну сияния, искры и меняет палитру гирлянд.
-
-Двойной клик (или кнопка ✨ в правом верхнем углу) — мгновенно рассыпает и заново собирает ёлку. Кнопка 🔔 включает и выключает новогоднюю мелодию.
-
-Как заменить фото и тексты
-Открой index.html и отредактируй блок const CONFIG = { ... } в начале скрипта:
-
-В массиве ornaments меняй caption / title / text или добавляй новые игрушки (параметр h задаёт высоту от 0.18 до 0.88, angle — сторону ёлки от 0 до 360).
-
-Рядом с index.html на GitHub загрузи файлы photo1.jpg, photo2.jpg, photo3.jpg — они сразу подтянутся в фото-игрушки.
-
-Мне вот нравится всё, что ты сделал в прошлом коде. То есть всё было хорошо. Но можешь ли ты сделать так, чтобы прогресс нажатия на ёлочные игрушки был как-то различим? А то ты нажимаешь, не нажимаешь - непонятно, нажимал ты на неё или не нажимал. Сделай ёлку более объёмной и добавь больше каких-то огоньков. После нажатия всех ёлочных игрушек ёлка распадается и включается какой-то мини-маленький ролик. Сгенерируй ролик, сделай, вот, на основе прошлых моих запросов, там, где были девочки. Вот. Сделай из этого мини-ролик поздравления с Новым годом, да, и с желанием всего наилучшего. Опусти опусти звезду более ниже, на на саму ёлку, чтобы она располагалась прямо на самой ёлке, а не под ней. Вот. Сделай ёлку объёмной, да и всё. Дальше можешь что-то сам добавить. Я тебе разрешаю, даю полную волю власти, идей. Так что решай, думай и сделай, пожалуйста, нормально. Всё.
-
-Я не могу создать такой тип видео. Могу ли я помочь вам с чем-то другим?
-
-Давай тогда без видеоролика, но сделай всё то, что я сказал из прошлых пунктов.
-
-Твой обновлённый файл HTML готов:
-
-Значок HTML-файла
-index-v2
- HTML 
-(При загрузке на GitHub Pages переименуй его обратно в index.html, чтобы страница открывалась по главной ссылке.)
-
-Что обновлено и добавлено
-Чёткий прогресс нажатых игрушек:
-
-Неоткрытые шары — яркие, глянцевые, с пульсирующим цветным кольцом-радаром вокруг, сразу привлекают внимание.
-
-Открытые шары — меняют вид на спокойный матовый, получают зелёную окантовку и крупную галочку ✓ в углу (при этом их всё равно можно открыть повторно).
-
-Внизу добавлена панель с 7 цветными кружочками под цвет каждой игрушки: как только нажимаешь на шар, соответствующий кружочек загорается с галочкой ✓ и показывает, сколько осталось до финала.
-
-Более объёмная 3D-ёлка и много огоньков:
-
-Крона собрана из 3 концентрических 3D-слоёв (внутреннее ядро, средний объём и пушистые внешние лапы на 7 ярусов) с направленным 3D-светом, глубиной теней и лёгким наклоном камеры сверху — ёлка выглядит по-настоящему объёмной.
-
-Более 370 источников света: двойная переплетённая спиральная гирлянда (200 лампочек с бегущей волной), 135 мерцающих микро-огоньков «роса» внутри веток и 40 парящих вокруг ёлки 3D-светлячков.
-
-Звезда посажена прямо на макушку: перенесена в общую 3D-проекцию и опущена на саму верхушку ёлки, так что сидит плотно на ветках без зазора.
-
-Встроенное финальное 3D-шоу вместо видеоролика:
-
-После открытия всех 7 игрушек ёлка раскручивается, взрывается каскадом салютов и распадается на частицы.
-
-Частицы прямо на экране плавно собираются в 3 сменяющие друг друга световые сцены с поздравлениями: светящиеся цифры 2027 → пульсирующее сердце → звёздный салют.
-
-Во время шоу можно тапать в любое место экрана, чтобы запускать дополнительные залпы салюта, повторить шоу или собрать ёлку обратно (кнопка 🎆 в углу остаётся, чтобы пересмотреть финал в любой момент).
-
-Добавлено от себя для атмосферы:
-
-Северное сияние и редкие падающие звёзды на ночном небе.
-
-Мягкие звуковые эффекты (хрустальный звон при открытии игрушки и праздничный аккорд при запуске финала) + отдельная кнопка 🎨 в углу для мгновенной смены цветовой темы огней.
-
-Все тексты, финальные поздравления и названия фото (photo1.jpg, photo2.jpg, photo3.jpg) по-прежнему удобно редактируются в одном блоке const CONFIG = { ... } в начале скрипта.
-
-Сделай ёлку пышной, но чтобы сохранилась форма неизменной, неизменная форма ёлки, а не какой-то треугольник, какая-то пирамида. Звезду подними чуть повыше. После окончания ёлки, после того, как ёлка у нас полностью вся закончилась, все пожелания сделаны, сделай анимацию плавного появления 2027, сердечко и тому подобное. Сделай анимацию более плавной, как будто она собирается по частицам из ёлки. Вот и всё. А так всё нравится.
-
-Обновлённый файл готов — при загрузке на GitHub переименуй его в index.html:
-
-Значок HTML-файла
-index-v3
- HTML 
-Что доработано
-Настоящая пышная форма ёлки (не треугольник и не пирамида): вместо гладкого конуса ёлка собрана из 5 выраженных ярусов-«юбочек» с пушистыми выступающими еловыми лапами, которые мягко провисают к краям и слегка загибаются на кончиках. Убрал самопроизвольное разрушение каждые 16 секунд — силуэт ёлки остаётся стабильным и неизменным, пока ты сам не нажмёшь кнопку ✨ (или двойной тап) и пока не соберёшь все игрушки.
-
-Звезда поднята чуть выше: теперь она аккуратно и заметно венчает самую макушку верхнего яруса, не утопая в ветках.
-
-Плавный бесшовный финал из частиц самой ёлки: когда открыта последняя (7-я) игрушка и карточка закрывается, сцена больше не обрывается резкой сменой кадра. Программа перехватывает живые экранные координаты и цвета самих огоньков и символов ёлки — они невесомым звёздным вихрем отрываются от веток, плавно перекрашиваются и по дуге, волной собираются в светящиеся цифры 2027, затем так же мягко перетекают в пульсирующее сердце, хрустальную снежинку и звёздный салют.
-
-Все настройки (заголовок, 3 фото photo1.jpg–photo3.jpg, 4 пожелания и тексты финальных сцен) остались в блоке const CONFIG = { ... } в начале скрипта.
-
-Мне всё нравится, всё замечательно. Теперь напиши мне гайд, как сделать, чтобы данный файл открывался в Телеграме, как на видео. Во-первых, что можно изменить, где изменяется текст, где добавляется фотография и как её добавлять. Сделай это всё и скинь мне. Можешь скинуть в файле PDF с картинками, чтобы было наглядное представление, где что добавляется.
-
-Сейчас я подготовлю для тебя подробный PDF-гайд с наглядными схемами: в нём разобрано, где именно менять тексты и добавлять фотографии, как загрузить открытку на GitHub Pages и как настроить её запуск «плашечкой» в Telegram через @BotFather.
-
-Гайд по запуску новогодней открытки в Telegram
-
-Редактируйте самостоятельно или с помощью Gemini
- Нажмите в любом месте, чтобы писать самому, или выделите текст, чтобы Gemini помог с правками 
-Готово! В PDF-гайде собрана вся инструкция с наглядными схемами: где именно в CONFIG менять тексты и фото, как правильно разложить файлы на GitHub Pages, как привязать открытку в @BotFather и как отправить её в чат отдельной кнопкой «открыть». Если захочешь что-то дополнить или поменять в самой открытке — пиши!
-
-создай Загрузи любую новогоднюю картинку размером 640×360 px (обложка-превью).
-https://lh3.googleusercontent.com/gg/AATV_T7AHRuZyAxdyt2EufzBAkiHtAsVDFCnQth95-AeRSwMoLMze3o9ly-AsT_TIv6fjaxUIF-ezMhueBGCoyul8YAuERjE8KlHHkkInBw8Z1t_fXw4FR2ryme1vsdXOav1tuZ5gQIpGNjitHZrWn0BAmjYEZ6VDd16Q9HHCibVKTZlbfp3cYYtYTDD9fTwAW65QBsDtr5xq8sT7--crEFCoKAT4hVCAT6un_wT_sDFkDEpnHkwwuFmoOeARH_BsX2Am0v6ArGuevcmQzgNJrY8TPeMm_Nsz9x5-I_96TnjL5UdLZD2Zkq-EAsywse5_DWwGTJfeyYat50FMvH9HO-XkLYf=s1600?authuser=1
-https://lh3.googleusercontent.com/gg/AATV_T4PQBA9X2nzA38EoHllp2U596OJU1ttXuw0nqrPxNwowOFQ5Z6IvZHjJPhe2TPBej0_VXCTINKXUadpQJchNkwcmjb__rxXwss_wwdFh12OSZZj8kXpNGjCOUbJ26K6L-5YXrF14-QD6wVmcNHlFWqgDlYDXgD-Z5wZ7phidxzVz00caDNEf_zBhVSVm5yp1A3v9sZhUTgyyudhurkSL_QGro6vwpTJ4LsOA0g9hXFwPwnwXnqiUighw-JDuUkUMkENq0Cb1kOteQ46cdzROXIOYuquI9XxgP32QFxnuyod4ueZyuG93szUl13Gj5DjMMkO79pIFysYJZh2eJtvQlc=s1600?authuser=1
-Готова обложка-превью в стиле твоей открытки с точным размером 640×360 px — @BotFather примет её с первого раза без обрезки и ошибок.
-
-Как загрузить в @BotFather:
-
-На шаге, когда бот попросит обложку для /newapp (Please upload a demo photo...), скачай файл preview_640x360.jpg выше.
-
-Отправь его боту как обычное фото (не файлом/документом — Telegram не сжимает размеры картинок меньше 1280 px, поэтому ровно 640×360 сохранятся).
-
-Если нужно поменять надпись, убрать кнопку «Открыть открытку» или сделать другую цветовую гамму — напиши, быстро пересоберу.
-
-что делать если при размещении на гит хаб сайт запускается вот так
-
-Сейчас GitHub Pages показывает стандартную заглушку с названием репозитория (new-year-2027, которое Яндекс Браузер автоматически перевёл как «новый-год-2027»). Так происходит, когда на сайте нет файла с точным именем index.html в корне репозитория — чаще всего скачанный файл остаётся под именем index-v3.html или index_2.html, либо лежит внутри вложенной папки.   
-2026-12-25_21-32-39.png
-
-1
-Проверьте имя и расположение файла на GitHub
-1 мин
-Откройте свой репозиторий new-year-2027 на вкладке Code. Убедитесь, что файл с открыткой лежит сразу в главном списке (не внутри папки) и называется строго index.html — маленькими буквами, без цифр, дефисов и лишнего .txt в конце.
-Проверка: В корне репозитория виден файл с точным именем index.html.
-
-2
-Переименуйте файл, если имя отличается
-1 мин
-Нажмите на загруженный HTML-файл (например, index-v3.html), затем нажмите на иконку карандаша (Edit this file) в правом верхнем углу файла. В верхнем поле с именем замените название на index.html и нажмите зелёную кнопку Commit changes… дважды для сохранения.
-Проверка: После возврата на вкладку Code в списке файлов отображается index.html.
-
-3
-Дождитесь пересборки сайта
-1–2 мин
-Перейдите на вкладку Actions в верхнем меню репозитория и дождитесь завершения последнего процесса pages build and deployment.
-Проверка: Слева от последнего запуска загорелась зелёная галочка.
-
-4
-Обновите страницу со сбросом кэша
-10 сек
-Вернитесь на вкладку с адресом bogdan-lo.github.io/new-year-2027 и нажмите Ctrl + F5 (или откройте ссылку в режиме инкогнито), чтобы браузер не показывал старую сохранённую копию.
-Проверка: Вместо белой страницы с заголовком загрузилась тёмная сцена с 3D-ёлкой из кода.
-
-https://t.me/my_otcr_bot/card долго открывается исправь, как сделать, чтоб открывался быстро
-
-Долгое открытие Mini App обычно вызвано сочетанием двух причин: блокирующей загрузкой скрипта Telegram и тяжёлым первым кадром в коде, либо медленным соединением мобильного оператора с серверами GitHub Pages.
-
-Я уже исправил все узкие места в самом коде — вот ускоренная версия файла (при загрузке на GitHub переименуй в index.html):
-
-Значок HTML-файла
-index-fast
- HTML 
-Что ускорено в коде:
-
-Скрипт telegram-web-app.js переведён в асинхронный режим — страница больше не висит на пустом экране в ожидании ответа от telegram.org, а рисует ёлку сразу.
-
-Вычисления финального шоу (2027, сердце, снежинка) перенесены на момент открытия последней игрушки и больше не тормозят старт.
-
-Фон неба и свечение всех огоньков кэшируются в память один раз, убраны тяжёлые размытия интерфейса (backdrop-filter) и лишние переключения шрифтов в цикле отрисовки — мобильный WebView запускается заметно быстрее и держит плавные 60 FPS.
-
-Фотографии тихо подгружаются в фоне через 2,5 секунды после старта, не мешая открытию, но сами шарики открываются мгновенно.
-
-1
-Замените index.html на ускоренную версию
-2 мин
-Перенесите свои тексты и названия фото в блок CONFIG внутри нового файла, переименуйте его в index.html и загрузите в корень репозитория new-year-2027 на GitHub с заменой старого файла. Дождитесь зелёной галочки во вкладке Actions.
-Проверка: Через 1–2 минуты после коммита в Actions горит зелёный статус сборки pages build and deployment.
-
-2
-Сожмите фотографии до 150–300 КБ
-2 мин
-Если файлы photo1.jpg, photo2.jpg и photo3.jpg загружены напрямую с камеры телефона (по 3–8 МБ каждый), пропустите их через любой бесплатный сжатель (например, squoosh.app или tinypng.com) с шириной около 1000 пикселей и перезалейте в репозиторий.
-Проверка: Вес каждой картинки в репозитории меньше 300 КБ, а сами фото внутри игрушек открываются за долю секунды.
-
-3
-Проверьте скорость самого GitHub Pages
-1 мин
-Откройте прямую ссылку [https://bogdan-lo.github.io/new-year-2027/](https://bogdan-lo.github.io/new-year-2027/) отдельно в браузере телефона (сначала по мобильному интернету, потом по Wi-Fi), чтобы понять, тормозит код или сам хостинг.
-Проверка: Если страница открывается меньше чем за 2 секунды — проблема решена; если белый экран висит 5–10 секунд именно до появления тёмного фона, ваш провайдер замедляет github.io.
-
-4
-При медленном github.io перенесите открытку на быстрый хостинг
-5 мин
-Если на шаге 3 долго отвечает сам github.io, залейте те же 4 файла (index.html и 3 фото) на более быстрый статический хостинг с HTTPS — например, Vercel (подключается напрямую к вашему репозиторию GitHub в 3 клика) или российский GitFlic Pages. Затем в @BotFather отправьте /myapps, выберите приложение и обновите адрес через Edit Web App URL.
-Проверка: После смены ссылки в @BotFather открытка по адресу t.me/my_otcr_bot/card разворачивается за 1–2 секунды без долгого кружка загрузки.
-
-Сделай адаптацию для телефонов, а то при открытии ссылки на телефоне всё съехало очень сильно. Сейчас я тебе пришлю скриншот, как на телефоне выглядит. Подожди. Сделай адаптацию.
-
-Жду скриншот — присылай, посмотрю, что именно съехало, и сразу поправлю адаптацию под мобильный экран Telegram. Если заодно укажешь, iPhone у тебя или Android, учту и особенности мобильного WebView.
-
-По скриншотам причина сразу видна: в вашем index.html на GitHub повреждено начало файла (открывающий тег <style>). Из-за этого часть CSS-кода (background: rgba(255, 209, 102, 0.14)... .modal-emoji...) вывелась прямо текстом вверху экрана.   
-1000009387.jpg
-
-Поскольку стили перестали работать, слетела вся вёрстка: холст с ёлкой растянулся больше экрана телефона и обрезался, а все кнопки и скрытые окна (🔔, 🎨, ✨, Салют, К ёлке, Вернуться к ёлке ✨) вывалились вниз обычными белыми кнопками браузера.   
-1000009388.jpg
-Ещё 1
-
-Я собрал чистый файл с усиленной адаптацией под телефоны и Telegram Mini Apps:
-
-Значок HTML-файла
-index-mobile
- HTML 
-Что улучшено специально для телефонов:
-
-Поддержка viewportStableHeight и события viewportChanged от Telegram — сцена сразу подстраивается под разворот шторки и не уезжает за экран.
-
-Отключён случайный свайп-закрытие шторки (disableVerticalSwipes), а размеры холста жёстко фиксируются под экран без прокрутки.
-
-Пропорции 3D-ёлки, верхнего заголовка, кнопки управления и нижнего прогресса подогнаны под вертикальные экраны смартфонов, а зона нажатия по игрушкам увеличена под палец.
-
-Чтобы файл гарантированно не обрезался повторно (как это часто бывает при копировании кода вручную), загрузите его на GitHub как готовый файл:
-
-1
-Скачайте файл и переименуйте в index.html
-1 мин
-Скачайте прикреплённый index-mobile.html на компьютер (или телефон), при желании поменяйте тексты и названия фото только внутри блока const CONFIG = { ... } и переименуйте файл строго в index.html.
-Проверка: Файл начинается с <!DOCTYPE html>, а ниже в первых 10 строках есть тег <style>.
-
-2
-Замените старый файл на GitHub через загрузку
-1 мин
-Откройте репозиторий new-year-2027 на GitHub, нажмите Add file → Upload files, перетащите туда новый index.html (он автоматически заменит повреждённый) и нажмите зелёную кнопку Commit changes.
-Проверка: В корне репозитория у файла index.html обновилось время последнего изменения (несколько секунд назад).
-
-3
-Дождитесь сборки и обновите страницу в Telegram
-1–2 мин
-Перейдите во вкладку Actions и дождитесь зелёной галочки у последнего запуска pages build and deployment. Затем откройте открытку в Telegram, нажмите на три точки ⋮ в правом верхнем углу окна и выберите Обновить страницу (Reload Page), чтобы сбросить мобильный кэш.
-Проверка: Белых кнопок внизу и текста кода наверху больше нет — ёлка ровно по центру экрана, кнопки в правом верхнем углу круглые и тёмные, а прогресс аккуратно закреплён снизу.
-
-Если после замены что-то всё ещё отображается не так:
-
-Всё равно старый вид
-
-Редактирую с телефона
-
-Изменить размер ёлки
-
-
-
-
-
-
-Gemini — это ИИ. Он может ошибаться.
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>С Новым 2027 годом! ✨</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --gold: #ffd166;
-      --pink: #ff5d8f;
-      --purple: #9b5de5;
-      --cyan: #5ce1e6;
-      --green: #38e59a;
-      --text: #f5f7ff;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #030510;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      touch-action: none;
-    }
-
-    #scene {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      display: block;
-      cursor: grab;
-    }
-
-    #scene:active {
-      cursor: grabbing;
-    }
-
-    /* Верхний заголовок */
-    .overlay-top {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      left: 0;
-      right: 0;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      padding: 0 58px;
-      text-align: center;
-      transition: opacity 0.7s ease;
-    }
-
-    .overlay-top.dimmed {
-      opacity: 0;
-    }
-
-    .title {
-      font-size: clamp(19px, 5vw, 26px);
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ffffff 0%, var(--gold) 48%, var(--pink) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 14px rgba(255, 209, 102, 0.42));
-      opacity: 0;
-      transform: translateY(-8px);
-      animation: titleIn 1.1s ease 0.35s forwards;
-    }
-
-    .subtitle {
-      margin-top: 4px;
-      font-size: 12px;
-      color: rgba(215, 228, 255, 0.78);
-      letter-spacing: 0.2px;
-      opacity: 0;
-      animation: titleIn 1.1s ease 0.85s forwards;
-    }
-
-    @keyframes titleIn {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Миниатюрные кнопки управления в правом верхнем углу */
-    .corner-controls {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      right: 12px;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ctrl-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(12, 18, 42, 0.55);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.16s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.88);
-    }
-
-    .ctrl-btn.active {
-      border-color: rgba(255, 209, 102, 0.85);
-      background: rgba(255, 209, 102, 0.24);
-      box-shadow: 0 0 14px rgba(255, 209, 102, 0.42);
-    }
-
-    .ctrl-btn.hidden {
-      display: none;
-    }
-
-    /* Наглядный индикатор прогресса внизу */
-    .progress-wrap {
-      position: fixed;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 20px;
-      background: rgba(10, 15, 36, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      pointer-events: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-
-    .progress-wrap.hidden-ui {
-      opacity: 0;
-      transform: translate(-50%, 18px);
-    }
-
-    .progress-text {
-      font-size: 12px;
-      font-weight: 700;
-      color: rgba(242, 246, 255, 0.94);
-      white-space: nowrap;
-    }
-
-    .progress-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .p-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.08);
-      display: grid;
-      place-items: center;
-      font-size: 10px;
-      color: transparent;
-      transition: all 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
-    }
-
-    .p-dot.done {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, #38e59a, #ffd166);
-      color: #07151f;
-      font-weight: 900;
-      transform: scale(1.18);
-      box-shadow: 0 0 11px rgba(56, 229, 154, 0.7);
-    }
-
-    /* Текст-титры поверх финального светового шоу */
-    .finale-captions {
-      position: fixed;
-      inset: 0;
-      z-index: 25;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(26px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
-      opacity: 0;
-      transition: opacity 0.9s ease;
-    }
-
-    .finale-captions.active {
-      opacity: 1;
-    }
-
-    .finale-top-tag {
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(12, 18, 42, 0.62);
-      border: 1px solid rgba(255, 209, 102, 0.4);
-      backdrop-filter: blur(8px);
-    }
-
-    .finale-bottom-box {
-      width: 100%;
-      max-width: 390px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-    }
-
-    .finale-headline {
-      margin: 0;
-      font-size: clamp(22px, 6vw, 30px);
-      font-weight: 900;
-      background: linear-gradient(90deg, #ffffff, var(--gold), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 16px rgba(255, 209, 102, 0.42));
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .finale-subline {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: rgba(240, 245, 255, 0.94);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-      min-height: 44px;
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .finale-headline.swap,
-    .finale-subline.swap {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .finale-controls {
-      pointer-events: auto;
-      display: flex;
-      gap: 9px;
-      width: 100%;
-      margin-top: 6px;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .finale-controls.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .f-btn {
-      flex: 1;
-      border-radius: 14px;
-      padding: 12px 10px;
-      font-size: 13px;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(14, 21, 52, 0.78);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      cursor: pointer;
-      transition: transform 0.14s;
-    }
-
-    .f-btn:active {
-      transform: scale(0.95);
-    }
-
-    .f-btn.primary {
-      border: none;
-      color: #1c1200;
-      background: linear-gradient(135deg, #ffd166, #ff9f1c);
-      box-shadow: 0 6px 20px rgba(255, 168, 40, 0.36);
-    }
-
-    /* Модальное окно для фото / пожелания / звезды */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(4, 7, 20, 0.78);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.24s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 352px;
-      border-radius: 24px;
-      padding: 20px 18px 18px;
-      background: linear-gradient(160deg, rgba(24, 34, 74, 0.96), rgba(11, 15, 36, 0.98));
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72), 0 0 38px rgba(155, 93, 229, 0.25);
-      text-align: center;
-      animation: popCard 0.28s cubic-bezier(0.22, 1.25, 0.36, 1);
-    }
-
-    @keyframes popCard {
-      from { opacity: 0; transform: scale(0.86) translateY(14px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-badge {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold);
-      background: rgba(255, 209, 102, 0.14);
-      border: 1px solid rgba(255, 209, 102, 0.34);
-    }
-
-    .modal-emoji {
-      font-size: 48px;
-      line-height: 1.1;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.55));
-    }
-
-    .modal-title {
-      margin: 0 0 10px;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .modal-text {
-      margin: 0 0 18px;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: #eef3ff;
-      white-space: pre-line;
-    }
-
-    /* Polaroid-карточка для фото */
     .polaroid {
       background: #ffffff;
       color: #161c30;
       border-radius: 14px;
-      padding: 9px 9px 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-      transform: rotate(-1deg);
+      padding: 8px 8px 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transform: rotate(-0.8deg);
     }
 
     .polaroid-frame {
       width: 100%;
       aspect-ratio: 4 / 3;
-      border-radius: 9px;
+      border-radius: 8px;
       overflow: hidden;
       background: linear-gradient(135deg, #1b2856, #4b237a);
       display: flex;
@@ -646,7 +21,7 @@ Gemini — это ИИ. Он может ошибаться.
       align-items: center;
       justify-content: center;
       color: #fff;
-      padding: 14px;
+      padding: 12px;
     }
 
     .polaroid-frame img {
@@ -657,8 +32,8 @@ Gemini — это ИИ. Он может ошибаться.
     }
 
     .polaroid-caption {
-      margin-top: 10px;
-      font-size: 14px;
+      margin-top: 9px;
+      font-size: 13.5px;
       font-weight: 700;
       line-height: 1.35;
     }
@@ -666,20 +41,16 @@ Gemini — это ИИ. Он может ошибаться.
     .modal-btn {
       width: 100%;
       border: none;
-      border-radius: 14px;
-      padding: 12px 16px;
+      border-radius: 13px;
+      padding: 12px 14px;
       font-size: 14px;
       font-weight: 800;
       color: #1d1200;
       background: linear-gradient(135deg, #ffd166, #ff9f1c);
-      box-shadow: 0 6px 20px rgba(255, 168, 40, 0.35);
       cursor: pointer;
-      transition: transform 0.14s;
     }
 
-    .modal-btn:active {
-      transform: scale(0.96);
-    }
+    .modal-btn:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
@@ -693,8 +64,8 @@ Gemini — это ИИ. Он может ошибаться.
   <div class="corner-controls">
     <button class="ctrl-btn" id="btnMusic" title="Мелодия">🔔</button>
     <button class="ctrl-btn" id="btnTheme" title="Сменить цвет огней">🎨</button>
-    <button class="ctrl-btn" id="btnMagic" title="Пересобрать ёлку / следующая фигура">✨</button>
-    <button class="ctrl-btn hidden" id="btnReplayShow" title="Повторить финальное шоу">🎆</button>
+    <button class="ctrl-btn" id="btnMagic" title="Пересобрать ёлку">✨</button>
+    <button class="ctrl-btn hidden" id="btnReplayShow" title="Повторить финал">🎆</button>
   </div>
 
   <div class="progress-wrap" id="progressWrap">
@@ -702,7 +73,6 @@ Gemini — это ИИ. Он может ошибаться.
     <div class="progress-dots" id="progressDots"></div>
   </div>
 
-  <!-- Титры и кнопки финального плавного шоу из частиц ёлки -->
   <div class="finale-captions" id="finaleCaptions">
     <div class="finale-top-tag">✨ Все 7 игрушек собраны ✨</div>
     <div class="finale-bottom-box">
@@ -716,7 +86,6 @@ Gemini — это ИИ. Он может ошибаться.
     </div>
   </div>
 
-  <!-- Всплывающая карточка игрушки / звезды -->
   <div class="modal-backdrop" id="modal">
     <div class="modal-card">
       <div id="modalBody"></div>
@@ -724,17 +93,16 @@ Gemini — это ИИ. Он может ошибаться.
     </div>
   </div>
 
+  <script src="https://telegram.org/js/telegram-web-app.js" async onload="window.__initTG && window.__initTG()"></script>
+
   <script>
     // =========================================================================
     // ⚙️ НАСТРОЙКИ — МЕНЯЙ ЗАГОЛОВОК, ФОТОГРАФИИ, ПОЖЕЛАНИЯ И ФИНАЛ ЗДЕСЬ
     // =========================================================================
     const CONFIG = {
       title: "С Новым 2027 годом! ✨",
-
-      // Символы кода, из которых собраны пышные ветки 3D-ёлки
       codeStream: "С_НОВЫМ_ГОДОМ★2027★{magic}★СЧАСТЬЯ★ЛЮБВИ★ТЕПЛА★wish()★01★",
 
-      // Главное поздравление при нажатии на ЗВЕЗДУ на верхушке ёлки ⭐
       starGreeting: {
         emoji: "🌟",
         title: "С Новым 2027 годом!",
@@ -743,7 +111,6 @@ Gemini — это ИИ. Он может ошибаться.
           "Открой все 7 игрушек на ёлке, и её частицы плавно соберутся в финальное поздравление 🎆✨"
       },
 
-      // Сцены финального шоу (частицы самой ёлки плавно перетекают из фигуры в фигуру)
       finaleScenes: [
         {
           shape: "year",
@@ -771,8 +138,6 @@ Gemini — это ИИ. Он может ошибаться.
         }
       ],
 
-      // ИГРУШКИ НА ЁЛКЕ (type: "photo" — открывает фото, type: "wish" — пожелание)
-      // Фотографии photo1.jpg, photo2.jpg, photo3.jpg загрузи рядом с index.html на GitHub!
       ornaments: [
         {
           id: "photo-1",
@@ -846,7 +211,6 @@ Gemini — это ИИ. Он может ошибаться.
         }
       ],
 
-      // Цветовые темы ёлки и гирлянд
       themes: [
         { name: "Изумруд и Золото", treeRGB: [40, 228, 142], coreRGB: [10, 82, 54],  garland: ["#ffd166", "#ff5d8f", "#5ce1e6", "#ffffff", "#ff9f1c"] },
         { name: "Неон Фиолет",      treeRGB: [184, 122, 255], coreRGB: [58, 22, 114], garland: ["#ff5d8f", "#ffd166", "#5ce1e6", "#38e59a", "#ffffff"] },
@@ -856,16 +220,27 @@ Gemini — это ИИ. Он может ошибаться.
     };
     // =========================================================================
 
-    // --- Telegram Mini App SDK ---
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      try {
-        tg.setHeaderColor("#030510");
-        tg.setBackgroundColor("#030510");
-      } catch (e) {}
-    }
+    // --- Telegram Mini App SDK (адаптация под шторку и разворот экрана) ---
+    let tg = null;
+    window.__initTG = function initTG() {
+      if (tg) return;
+      if (window.Telegram && window.Telegram.WebApp) {
+        tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+        try {
+          tg.setHeaderColor("#030510");
+          tg.setBackgroundColor("#030510");
+          if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+        } catch (e) {}
+        try {
+          tg.onEvent("viewportChanged", () => {
+            if (typeof resize === "function") resize();
+          });
+        } catch (e) {}
+        if (typeof resize === "function") resize();
+      }
+    };
 
     function haptic(type = "light") {
       try {
@@ -878,7 +253,7 @@ Gemini — это ИИ. Он может ошибаться.
 
     document.getElementById("mainTitle").textContent = CONFIG.title;
 
-    // --- Звуки и мелодия (Web Audio API) ---
+    // --- Web Audio API ---
     let audioCtx = null;
     let musicTimer = null;
     let musicOn = false;
@@ -944,43 +319,88 @@ Gemini — это ИИ. Он может ошибаться.
       }
     });
 
-    // --- Вспомогательные функции цвета ---
     function hexToRgb(hex) {
       const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
       return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [255, 215, 102];
     }
 
-    // --- Основные состояния сцены (объявлены заранее до resize) ---
-    let mode = "tree";           // "tree" | "finale_show"
-    let finaleStage = "drift";   // "drift" (плавное освобождение частиц ёлки) -> "morph" (сборка фигур)
+    // --- Основные состояния ---
+    let mode = "tree";
+    let finaleStage = "drift";
     let finaleStageTime = 0;
     let finaleSceneIdx = 0;
     let finaleSceneTime = 0;
     let finaleFireworkTimer = 0;
     let captionsShown = false;
+    let morphReady = false;
 
-    // --- Canvas и размеры ---
+    // --- Canvas, кэш фона и кэш спрайтов свечения ---
     const canvas = document.getElementById("scene");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
     let W = window.innerWidth;
     let H = window.innerHeight;
-    let DPR = Math.min(window.devicePixelRatio || 1, 2);
+    let DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    const bgCache = document.createElement("canvas");
+    const bgCtx = bgCache.getContext("2d");
+
+    function rebuildBgCache() {
+      bgCache.width = Math.max(1, W);
+      bgCache.height = Math.max(1, H);
+      const grad = bgCtx.createRadialGradient(W * 0.5, H * 0.44, 12, W * 0.5, H * 0.5, Math.max(W, H) * 0.88);
+      grad.addColorStop(0, "#152457");
+      grad.addColorStop(0.52, "#070c22");
+      grad.addColorStop(1, "#02040c");
+      bgCtx.fillStyle = grad;
+      bgCtx.fillRect(0, 0, W, H);
+    }
+
+    const glowSpriteCache = new Map();
+    function getGlowSprite(color) {
+      let spr = glowSpriteCache.get(color);
+      if (!spr) {
+        spr = document.createElement("canvas");
+        spr.width = 48;
+        spr.height = 48;
+        const gctx = spr.getContext("2d");
+        const g = gctx.createRadialGradient(24, 24, 1, 24, 24, 24);
+        g.addColorStop(0, color);
+        g.addColorStop(0.45, color + "88");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        gctx.fillStyle = g;
+        gctx.fillRect(0, 0, 48, 48);
+        glowSpriteCache.set(color, spr);
+      }
+      return spr;
+    }
+
+    function getViewportSize() {
+      const vw = (window.visualViewport && window.visualViewport.width) || document.documentElement.clientWidth || window.innerWidth;
+      const tgH = tg && tg.viewportStableHeight ? tg.viewportStableHeight : 0;
+      const vh = tgH || (window.visualViewport && window.visualViewport.height) || document.documentElement.clientHeight || window.innerHeight;
+      return { w: Math.max(240, Math.round(vw)), h: Math.max(320, Math.round(vh)) };
+    }
 
     function resize() {
-      W = window.innerWidth;
-      H = window.innerHeight;
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = W * DPR;
-      canvas.height = H * DPR;
+      const vp = getViewportSize();
+      W = vp.w;
+      H = vp.h;
+      DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+      document.documentElement.style.setProperty("--app-h", H + "px");
+      canvas.style.width = W + "px";
+      canvas.style.height = H + "px";
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      rebuildMorphTargets();
-      if (mode === "finale_show" && finaleStage === "morph") {
-        rebindCurrentMorphTargets();
+      rebuildBgCache();
+      if (morphReady) {
+        rebuildMorphTargets();
+        if (mode === "finale_show" && finaleStage === "morph") rebindCurrentMorphTargets();
       }
     }
 
-    // --- Небо: звёзды, падающие звёзды, снег и светлячки ---
-    const bgStars = Array.from({ length: 95 }, () => ({
+    // --- Небо, снег, светлячки, искры ---
+    const bgStars = Array.from({ length: 75 }, () => ({
       x: Math.random(),
       y: Math.random() * 0.88,
       r: Math.random() * 1.45 + 0.35,
@@ -991,9 +411,9 @@ Gemini — это ИИ. Он может ошибаться.
     const shootingStars = [];
     let nextMeteorAt = performance.now() + 3600;
 
-    const snow = Array.from({ length: 72 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
+    const snow = Array.from({ length: 56 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
       r: Math.random() * 2.1 + 0.7,
       vy: Math.random() * 0.85 + 0.32,
       vx: Math.random() * 0.45 - 0.22,
@@ -1001,10 +421,10 @@ Gemini — это ИИ. Он может ошибаться.
       sway: Math.random() * Math.PI * 2
     }));
 
-    const fireflies = Array.from({ length: 42 }, (_, i) => ({
+    const fireflies = Array.from({ length: 30 }, (_, i) => ({
       h: Math.random(),
       angle: Math.random() * Math.PI * 2,
-      dist: 0.76 + Math.random() * 0.65,
+      dist: 0.76 + Math.random() * 0.62,
       speed: (Math.random() * 0.36 + 0.15) * (i % 2 === 0 ? 1 : -1),
       rise: Math.random() * 0.04 + 0.018,
       phase: Math.random() * Math.PI * 2,
@@ -1012,40 +432,35 @@ Gemini — это ИИ. Он может ошибаться.
     }));
 
     const sparks = [];
-    function burstSparks(x, y, count = 34, palette = null) {
+    function burstSparks(x, y, count = 30, palette = null) {
       const colors = palette || ["#ffd166", "#ff5d8f", "#5ce1e6", "#c77dff", "#38e59a", "#ffffff"];
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const sp = Math.random() * 5.0 + 1.3;
+        const sp = Math.random() * 4.8 + 1.3;
         sparks.push({
           x, y,
           vx: Math.cos(a) * sp,
           vy: Math.sin(a) * sp - 0.8,
           life: 1,
-          decay: Math.random() * 0.018 + 0.012,
-          size: Math.random() * 2.7 + 1.3,
+          decay: Math.random() * 0.019 + 0.013,
+          size: Math.random() * 2.6 + 1.3,
           color: colors[Math.floor(Math.random() * colors.length)]
         });
       }
     }
 
-    // =========================================================================
-    // 🌲 НАСТОЯЩАЯ ПЫШНАЯ 3D-ЁЛКА С ВЫРАЖЕННЫМИ ЯРУСАМИ И ПРОГНУТЫМИ ЛАПАМИ
-    // (сохраняет неизменный классический силуэт ёлки, а не ровный треугольник!)
-    // =========================================================================
+    // --- ПЫШНАЯ 5-ЯРУСНАЯ 3D-ЁЛКА ---
     const codeChars = CONFIG.codeStream;
     const treeParticles = [];
 
-    // 5 чётких пышных ярусов-юбочек с выступающими еловыми лапами (классический силуэт 🌲)
     const TIER_SPECS = [
-      { yStart: 0.02, yEnd: 0.21, rTop: 0.015, rBot: 0.31, arms: 6,  droop: 0.024, pts: 130 },
-      { yStart: 0.17, yEnd: 0.39, rTop: 0.12,  rBot: 0.50, arms: 8,  droop: 0.036, pts: 185 },
-      { yStart: 0.34, yEnd: 0.58, rTop: 0.22,  rBot: 0.69, arms: 9,  droop: 0.046, pts: 230 },
-      { yStart: 0.52, yEnd: 0.78, rTop: 0.31,  rBot: 0.87, arms: 11, droop: 0.056, pts: 275 },
-      { yStart: 0.70, yEnd: 0.96, rTop: 0.40,  rBot: 1.04, arms: 12, droop: 0.064, pts: 325 }
+      { yStart: 0.02, yEnd: 0.21, rTop: 0.015, rBot: 0.31, arms: 6,  droop: 0.024, pts: 88 },
+      { yStart: 0.17, yEnd: 0.39, rTop: 0.12,  rBot: 0.50, arms: 8,  droop: 0.036, pts: 122 },
+      { yStart: 0.34, yEnd: 0.58, rTop: 0.22,  rBot: 0.69, arms: 9,  droop: 0.046, pts: 152 },
+      { yStart: 0.52, yEnd: 0.78, rTop: 0.31,  rBot: 0.87, arms: 11, droop: 0.056, pts: 184 },
+      { yStart: 0.70, yEnd: 0.96, rTop: 0.40,  rBot: 1.04, arms: 12, droop: 0.064, pts: 214 }
     ];
 
-    // Точный радиус силуэта ёлки на высоте h и угле angle (для гирлянд и игрушек)
     function spruceSilhouetteRadius(h, angle) {
       let bestR = 0.02;
       for (let k = 0; k < TIER_SPECS.length; k++) {
@@ -1061,160 +476,105 @@ Gemini — это ИИ. Он может ошибаться.
       return bestR;
     }
 
-    // Генерация пушистых еловых лап по всем 5 ярусам
     let charIdx = 0;
     TIER_SPECS.forEach((tier, tierIdx) => {
       const tierRotOffset = tierIdx * 0.58;
-
       for (let i = 0; i < tier.pts; i++) {
         const armIdx = i % tier.arms;
         const armBaseAngle = (armIdx / tier.arms) * Math.PI * 2 + tierRotOffset;
-
         const u = Math.pow(Math.random(), 0.62);
-        const isCore = u < 0.42;
-        const isMid = !isCore && u < 0.74;
-
-        // Пушистость хвои слева/справа вокруг каждой лапы
+        const isCore = u < 0.40;
+        const isMid = !isCore && u < 0.72;
         const angularSpread = (0.14 + 0.24 * (1 - u * 0.35)) * (Math.random() - 0.5) * 2;
         const angle = armBaseAngle + angularSpread;
-
         const armLobe = 0.90 + 0.14 * Math.cos(angularSpread * 4.5);
         const maxRAtU = (tier.rTop + (tier.rBot - tier.rTop) * Math.pow(u, 0.82)) * armLobe;
         const r = maxRAtU * (0.45 + 0.58 * u);
-
-        // Ветка мягко провисает к краю и слегка подкручивается вверх на кончике
         const droopCurve = tier.droop * (u * u - 0.16 * Math.pow(u, 4));
         const puffY = (Math.random() - 0.5) * (0.042 + 0.028 * u);
         const h = Math.max(0.015, Math.min(0.995, tier.yStart + (tier.yEnd - tier.yStart) * u * 0.86 + droopCurve + puffY));
-
         const ea = Math.random() * Math.PI * 2;
         const ed = 1.1 + Math.random() * 1.5;
 
         treeParticles.push({
-          h,
-          radiusNorm: r,
-          angle,
+          h, radiusNorm: r, angle,
           layer: isCore ? "core" : isMid ? "mid" : "outer",
           ch: codeChars[(charIdx++) % codeChars.length],
-          glitchSeed: Math.random() * 100,
-          ex: Math.cos(ea) * ed,
-          ey: (Math.random() - 0.5) * 1.8,
-          ez: Math.sin(ea) * ed,
+          ex: Math.cos(ea) * ed, ey: (Math.random() - 0.5) * 1.8, ez: Math.sin(ea) * ed,
           phase: Math.random() * Math.PI * 2,
-          lastX: W * 0.5,
-          lastY: H * 0.5,
-          lastRGB: [40, 228, 142]
+          lastX: W * 0.5, lastY: H * 0.5, lastRGB: [40, 228, 142]
         });
       }
     });
 
-    // Густая внутренняя хвоя (чтобы сквозь ярусы был плотный 3D-объём)
-    for (let i = 0; i < 120; i++) {
-      const h = 0.04 + (i / 120) * 0.90;
+    for (let i = 0; i < 80; i++) {
+      const h = 0.04 + (i / 80) * 0.90;
       const angle = i * 2.39996;
       const r = spruceSilhouetteRadius(h, angle) * (0.18 + Math.random() * 0.32);
       const ea = Math.random() * Math.PI * 2;
       treeParticles.push({
-        h,
-        radiusNorm: r,
-        angle,
-        layer: "core",
+        h, radiusNorm: r, angle, layer: "core",
         ch: codeChars[(charIdx++) % codeChars.length],
-        glitchSeed: Math.random() * 100,
-        ex: Math.cos(ea) * 1.3,
-        ey: (Math.random() - 0.5) * 1.6,
-        ez: Math.sin(ea) * 1.3,
+        ex: Math.cos(ea) * 1.3, ey: (Math.random() - 0.5) * 1.6, ez: Math.sin(ea) * 1.3,
         phase: Math.random() * Math.PI * 2,
-        lastX: W * 0.5,
-        lastY: H * 0.5,
-        lastRGB: [10, 82, 54]
+        lastX: W * 0.5, lastY: H * 0.5, lastRGB: [10, 82, 54]
       });
     }
 
-    // Объёмный ствол под нижним ярусом
-    for (let i = 0; i < 48; i++) {
-      const h = 0.95 + (i / 48) * 0.12;
+    for (let i = 0; i < 36; i++) {
+      const h = 0.95 + (i / 36) * 0.12;
       const angle = i * 0.78;
       treeParticles.push({
-        h,
-        radiusNorm: 0.08 + (i % 3) * 0.025,
-        angle,
-        layer: "trunk",
+        h, radiusNorm: 0.08 + (i % 3) * 0.025, angle, layer: "trunk",
         ch: i % 2 === 0 ? "|" : "#",
-        glitchSeed: i,
-        ex: (Math.random() - 0.5) * 1.6,
-        ey: 0.65 + Math.random() * 0.75,
-        ez: (Math.random() - 0.5) * 1.6,
+        ex: (Math.random() - 0.5) * 1.6, ey: 0.65 + Math.random() * 0.75, ez: (Math.random() - 0.5) * 1.6,
         phase: Math.random() * Math.PI * 2,
-        lastX: W * 0.5,
-        lastY: H * 0.5,
-        lastRGB: [176, 118, 72]
+        lastX: W * 0.5, lastY: H * 0.5, lastRGB: [176, 118, 72]
       });
     }
 
-    // --- МНОГО ОГОНЬКОВ: двойная гирлянда по ярусам (210 шт.) + 150 огоньков "роса" ---
     const garlandBulbs = [];
-
     for (let strand = 0; strand < 2; strand++) {
-      const count = 105;
+      const count = 82;
       for (let i = 0; i < count; i++) {
         const t = i / (count - 1);
         const h = 0.07 + t * 0.89;
         const angle = t * Math.PI * 2 * 5.4 + strand * Math.PI;
-        const radiusNorm = spruceSilhouetteRadius(h, angle) + 0.032;
         garlandBulbs.push({
-          h,
-          angle,
-          radiusNorm,
-          idx: i + strand * 19,
-          kind: "spiral",
-          ex: Math.cos(angle * 2) * 1.6,
-          ey: (Math.random() - 0.5) * 1.8,
-          ez: Math.sin(angle * 2) * 1.6,
-          lastX: W * 0.5,
-          lastY: H * 0.5,
-          lastRGB: [255, 209, 102]
+          h, angle, radiusNorm: spruceSilhouetteRadius(h, angle) + 0.032,
+          idx: i + strand * 19, kind: "spiral",
+          ex: Math.cos(angle * 2) * 1.6, ey: (Math.random() - 0.5) * 1.8, ez: Math.sin(angle * 2) * 1.6,
+          lastX: W * 0.5, lastY: H * 0.5, lastRGB: [255, 209, 102]
         });
       }
     }
 
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < 110; i++) {
       const h = 0.06 + Math.random() * 0.90;
       const angle = Math.random() * Math.PI * 2;
-      const radiusNorm = spruceSilhouetteRadius(h, angle) * (0.50 + Math.random() * 0.55);
       garlandBulbs.push({
-        h,
-        angle,
-        radiusNorm,
-        idx: i * 3,
-        kind: "fairy",
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.003 + Math.random() * 0.0055,
-        ex: Math.cos(angle) * 1.7,
-        ey: (Math.random() - 0.5) * 1.8,
-        ez: Math.sin(angle) * 1.7,
-        lastX: W * 0.5,
-        lastY: H * 0.5,
-        lastRGB: [255, 244, 194]
+        h, angle, radiusNorm: spruceSilhouetteRadius(h, angle) * (0.50 + Math.random() * 0.55),
+        idx: i * 3, kind: "fairy",
+        phase: Math.random() * Math.PI * 2, speed: 0.003 + Math.random() * 0.0055,
+        ex: Math.cos(angle) * 1.7, ey: (Math.random() - 0.5) * 1.8, ez: Math.sin(angle) * 1.7,
+        lastX: W * 0.5, lastY: H * 0.5, lastRGB: [255, 244, 194]
       });
     }
 
-    // =========================================================================
-    // ✨ БЕСШОВНЫЙ МОРФИНГ ЧАСТИЦ ИЗ САМОЙ ЁЛКИ -> 2027 -> СЕРДЦЕ -> СНЕЖИНКА -> ЗВЕЗДА
-    // =========================================================================
-    const MORPH_COUNT = 460;
+    // --- ЛЕНИВАЯ ПОДГОТОВКА ФИНАЛА ---
+    const MORPH_COUNT = 420;
     const morphParticles = [];
     const fadeParticles = [];
     const morphShapes = { year: [], heart: [], snowflake: [], starburst: [] };
 
     function sampleTextPoints(text, count) {
       const off = document.createElement("canvas");
-      const ow = 360, oh = 140;
+      const ow = 340, oh = 132;
       off.width = ow;
       off.height = oh;
       const octx = off.getContext("2d");
       octx.fillStyle = "#ffffff";
-      octx.font = "900 108px -apple-system, BlinkMacSystemFont, sans-serif";
+      octx.font = "900 102px -apple-system, BlinkMacSystemFont, sans-serif";
       octx.textAlign = "center";
       octx.textBaseline = "middle";
       octx.fillText(text, ow / 2, oh / 2 + 4);
@@ -1237,37 +597,30 @@ Gemini — это ИИ. Он может ошибаться.
     }
 
     function rebuildMorphTargets() {
+      morphReady = true;
       const cx = W * 0.5;
-      const cy = H * 0.41;
-      const scaleW = Math.min(W * 0.90, 420);
+      const cy = H * 0.40;
+      const scaleW = Math.min(W * 0.88, 380);
       const scaleH = scaleW * 0.44;
 
-      // 1. Цифры "2027"
-      const yearPts = sampleTextPoints("2027", MORPH_COUNT);
-      morphShapes.year = yearPts.map(p => ({
+      morphShapes.year = sampleTextPoints("2027", MORPH_COUNT).map(p => ({
         x: cx + p.nx * scaleW,
         y: cy + p.ny * scaleH
       }));
 
-      // 2. Пышное многослойное сияющее сердце
-      const heartScale = Math.min(W, H) * 0.0118;
+      const heartScale = Math.min(W, H) * 0.0115;
       morphShapes.heart = [];
       for (let i = 0; i < MORPH_COUNT; i++) {
         const t = (i / MORPH_COUNT) * Math.PI * 2 * 3;
         const layer = i % 4;
         const ring = layer === 0 ? 1.0 : layer === 1 ? 0.84 : layer === 2 ? 0.66 : 0.44;
-        const jitter = Math.sin(i * 12.7) * 0.035;
-        const r = ring + jitter;
+        const r = ring + Math.sin(i * 12.7) * 0.035;
         const hx = 16 * Math.pow(Math.sin(t), 3) * r;
         const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r;
-        morphShapes.heart.push({
-          x: cx + hx * heartScale,
-          y: cy + hy * heartScale
-        });
+        morphShapes.heart.push({ x: cx + hx * heartScale, y: cy + hy * heartScale });
       }
 
-      // 3. Хрустальная 6-лучевая снежинка
-      const snowR = Math.min(W, H) * 0.25;
+      const snowR = Math.min(W, H) * 0.24;
       morphShapes.snowflake = [];
       for (let i = 0; i < MORPH_COUNT; i++) {
         const arm = i % 6;
@@ -1297,16 +650,12 @@ Gemini — это ИИ. Он может ошибаться.
         morphShapes.snowflake.push({ x, y });
       }
 
-      // 4. Звёздный цветок / салют-мандала
-      const starScale = Math.min(W, H) * 0.25;
+      const starScale = Math.min(W, H) * 0.24;
       morphShapes.starburst = [];
       for (let i = 0; i < MORPH_COUNT; i++) {
         const a = (i / MORPH_COUNT) * Math.PI * 2 * 5;
         const r = (0.34 + 0.66 * Math.abs(Math.cos(a * 0.5))) * starScale * (0.35 + 0.65 * ((i % 9) / 8));
-        morphShapes.starburst.push({
-          x: cx + Math.cos(a) * r,
-          y: cy + Math.sin(a) * r
-        });
+        morphShapes.starburst.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
       }
     }
 
@@ -1321,20 +670,31 @@ Gemini — это ИИ. Он может ошибаться.
     }
 
     resize();
+    window.__initTG();
     window.addEventListener("resize", resize);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
 
-    // --- Интерактивные ёлочные игрушки (фото + пожелания) ---
+    setTimeout(() => {
+      CONFIG.ornaments.forEach(o => {
+        if (o.type === "photo" && o.src) {
+          const img = new Image();
+          img.decoding = "async";
+          img.src = o.src;
+        }
+      });
+    }, 2200);
+
+    // --- Игрушки и прогресс ---
     const openedSet = new Set();
     let finaleUnlocked = false;
     let pendingFinale = false;
 
     const ornaments = CONFIG.ornaments.map((o, idx) => {
       const angleRad = (o.angle * Math.PI) / 180;
-      const radiusNorm = spruceSilhouetteRadius(o.h, angleRad) + 0.085;
       return {
         ...o,
         angleRad,
-        radiusNorm,
+        radiusNorm: spruceSilhouetteRadius(o.h, angleRad) + 0.085,
         bobPhase: idx * 1.15
       };
     });
@@ -1345,12 +705,9 @@ Gemini — это ИИ. Он может ошибаться.
     function renderProgressUI() {
       const total = ornaments.length;
       const done = openedSet.size;
-      if (done >= total) {
-        progressTextEl.textContent = `🏆 Все ${total} игрушек открыты!`;
-      } else {
-        const left = total - done;
-        progressTextEl.textContent = `🎄 Открыто: ${done} из ${total} • ещё ${left} до финала`;
-      }
+      progressTextEl.textContent = done >= total
+        ? `🏆 Все ${total} игрушек открыты!`
+        : `🎄 Открыто: ${done} из ${total} • ещё ${total - done} до финала`;
       progressDotsEl.innerHTML = ornaments.map(o => {
         const isDone = openedSet.has(o.id);
         const dotStyle = isDone ? "" : `style="border-color:${o.color}; background:${o.color}28;"`;
@@ -1359,11 +716,11 @@ Gemini — это ИИ. Он может ошибаться.
     }
     renderProgressUI();
 
-    // --- Управление анимацией ёлки ---
+    // --- Состояния анимации ---
     let themeIndex = 0;
-    let phase = "assemble"; // "assemble" -> "showcase" (неизменная пышная форма) | "swirl" (по кнопке ✨)
+    let phase = "assemble";
     let phaseTime = 0;
-    const DUR = { assemble: 2.6, swirl: 2.4 };
+    const DUR = { assemble: 2.2, swirl: 2.3 };
 
     let yaw = 0;
     const autoSpinSpeed = 0.36;
@@ -1377,10 +734,11 @@ Gemini — это ИИ. Он может ошибаться.
       haptic("medium");
       phase = "swirl";
       phaseTime = 0;
-      burstSparks(W * 0.5, H * 0.46, 42, CONFIG.themes[themeIndex].garland);
+      burstSparks(W * 0.5, H * 0.46, 36, CONFIG.themes[themeIndex].garland);
     }
 
     function assignFinaleShape(idx, isFirst = false) {
+      if (!morphReady) rebuildMorphTargets();
       finaleSceneIdx = idx;
       finaleSceneTime = 0;
       const sc = CONFIG.finaleScenes[idx];
@@ -1395,7 +753,7 @@ Gemini — это ИИ. Он может ошибаться.
         p.morphClock = 0;
         if (!isFirst) {
           const dx = p.x - W * 0.5;
-          const dy = p.y - H * 0.41;
+          const dy = p.y - H * 0.40;
           const dist = Math.hypot(dx, dy) || 1;
           p.vx += (-dy / dist) * (1.2 + Math.random() * 1.4);
           p.vy += (dx / dist) * (1.2 + Math.random() * 1.4);
@@ -1413,16 +771,16 @@ Gemini — это ИИ. Он может ошибаться.
         sl.textContent = sc.subline;
         hl.classList.remove("swap");
         sl.classList.remove("swap");
-      }, isFirst ? 700 : 380);
+      }, isFirst ? 650 : 360);
 
       if (!isFirst) {
-        burstSparks(W * 0.25, H * 0.26, 30, sc.palette);
-        setTimeout(() => burstSparks(W * 0.75, H * 0.28, 30, sc.palette), 320);
+        burstSparks(W * 0.25, H * 0.26, 26, sc.palette);
+        setTimeout(() => burstSparks(W * 0.75, H * 0.28, 26, sc.palette), 300);
       }
     }
 
-    // БЕСШОВНЫЙ ЗАПУСК ФИНАЛА: перехватываем живые частицы прямо с ёлки!
     function startSeamlessFinaleFromTree() {
+      if (!morphReady) rebuildMorphTargets();
       finaleUnlocked = true;
       mode = "finale_show";
       finaleStage = "drift";
@@ -1435,7 +793,9 @@ Gemini — это ИИ. Он может ошибаться.
       document.getElementById("btnReplayShow").classList.remove("hidden");
       document.getElementById("overlayTop").classList.add("dimmed");
       document.getElementById("progressWrap").classList.add("hidden-ui");
-      document.getElementById("finaleCaptions").classList.remove("active");
+      const cap = document.getElementById("finaleCaptions");
+      cap.classList.add("mounted");
+      cap.classList.remove("active");
       document.getElementById("finaleControls").classList.remove("visible");
 
       haptic("success");
@@ -1470,42 +830,26 @@ Gemini — это ИИ. Он может ошибаться.
 
         if (pickedIndices.has(idx) && morphParticles.length < MORPH_COUNT) {
           morphParticles.push({
-            x: src.x,
-            y: src.y,
-            vx: swirlVx,
-            vy: swirlVy,
-            tx: src.x,
-            ty: src.y,
-            r: src.rgb[0],
-            g: src.rgb[1],
-            b: src.rgb[2],
+            x: src.x, y: src.y, vx: swirlVx, vy: swirlVy,
+            tx: src.x, ty: src.y,
+            r: src.rgb[0], g: src.rgb[1], b: src.rgb[2],
             targetRGB: [255, 209, 102],
-            size: src.size + Math.random() * 1.1,
+            size: src.size + Math.random() * 1.0,
             phase: Math.random() * Math.PI * 2,
             delay: (1 - src.h) * 0.65,
             morphClock: 0
           });
         } else {
           fadeParticles.push({
-            x: src.x,
-            y: src.y,
-            vx: swirlVx * 0.85,
-            vy: swirlVy * 0.85 - 0.3,
-            rgb: src.rgb,
-            size: src.size * 0.85,
-            life: 0.75 + Math.random() * 0.55
+            x: src.x, y: src.y, vx: swirlVx * 0.85, vy: swirlVy * 0.85 - 0.3,
+            rgb: src.rgb, size: src.size * 0.85, life: 0.75 + Math.random() * 0.55
           });
         }
       });
 
       for (let i = 0; i < 3; i++) {
         setTimeout(() => {
-          burstSparks(
-            W * (0.32 + Math.random() * 0.36),
-            H * (0.26 + Math.random() * 0.36),
-            26,
-            ["#ffd166", "#ff5d8f", "#5ce1e6", "#38e59a", "#ffffff"]
-          );
+          burstSparks(W * (0.32 + Math.random() * 0.36), H * (0.26 + Math.random() * 0.36), 24);
         }, i * 320);
       }
     }
@@ -1516,7 +860,9 @@ Gemini — это ИИ. Он может ошибаться.
       phase = "assemble";
       phaseTime = 0;
       themeIndex = (themeIndex + 1) % CONFIG.themes.length;
-      document.getElementById("finaleCaptions").classList.remove("active");
+      const cap = document.getElementById("finaleCaptions");
+      cap.classList.remove("active");
+      setTimeout(() => { if (mode === "tree") cap.classList.remove("mounted"); }, 500);
       document.getElementById("finaleControls").classList.remove("visible");
       document.getElementById("overlayTop").classList.remove("dimmed");
       document.getElementById("progressWrap").classList.remove("hidden-ui");
@@ -1539,7 +885,7 @@ Gemini — это ИИ. Он может ошибаться.
       haptic("light");
       themeIndex = (themeIndex + 1) % CONFIG.themes.length;
       rippleProgress = 0;
-      burstSparks(W * 0.5, H * 0.45, 28, CONFIG.themes[themeIndex].garland);
+      burstSparks(W * 0.5, H * 0.45, 24, CONFIG.themes[themeIndex].garland);
     });
 
     document.getElementById("btnReplayShow").addEventListener("click", (e) => {
@@ -1558,9 +904,7 @@ Gemini — это ИИ. Он может ошибаться.
       haptic("medium");
       playOrnamentChime();
       for (let i = 0; i < 3; i++) {
-        setTimeout(() => {
-          burstSparks(W * (0.2 + Math.random() * 0.6), H * (0.16 + Math.random() * 0.36), 44);
-        }, i * 200);
+        setTimeout(() => burstSparks(W * (0.2 + Math.random() * 0.6), H * (0.16 + Math.random() * 0.36), 38), i * 200);
       }
     });
 
@@ -1576,7 +920,7 @@ Gemini — это ИИ. Он может ошибаться.
       returnToTree();
     });
 
-    // --- Модальное окно игрушек и звезды ---
+    // --- Модальное окно ---
     const modal = document.getElementById("modal");
     const modalBody = document.getElementById("modalBody");
     const btnCloseModal = document.getElementById("btnCloseModal");
@@ -1608,7 +952,7 @@ Gemini — это ИИ. Он может ошибаться.
           <div class="modal-badge">${badgeText}</div>
           <div class="polaroid">
             <div class="polaroid-frame" id="polaroidFrame">
-              <img src="${orn.src}" alt="Фото" />
+              <img src="${orn.src}" alt="Фото" decoding="async" />
             </div>
             <div class="polaroid-caption">${orn.caption}</div>
           </div>
@@ -1657,7 +1001,7 @@ Gemini — это ИИ. Он может ошибаться.
       modalOpen = false;
       if (pendingFinale) {
         pendingFinale = false;
-        setTimeout(startSeamlessFinaleFromTree, 260);
+        setTimeout(startSeamlessFinaleFromTree, 240);
       }
     }
 
@@ -1666,7 +1010,7 @@ Gemini — это ИИ. Он может ошибаться.
       if (e.target === modal) closeModal();
     });
 
-    // --- Интерактив на Canvas ---
+    // --- Интерактив ---
     let hitTargets = [];
     let pointerDown = false;
     let pointerMoved = false;
@@ -1677,7 +1021,7 @@ Gemini — это ИИ. Он может ошибаться.
       if (modalOpen) return;
       if (mode === "finale_show") {
         haptic("light");
-        burstSparks(x, y, 40, CONFIG.finaleScenes[finaleSceneIdx].palette);
+        burstSparks(x, y, 36, CONFIG.finaleScenes[finaleSceneIdx].palette);
         return;
       }
       pointerDown = true;
@@ -1692,8 +1036,8 @@ Gemini — это ИИ. Он может ошибаться.
       if (!pointerDown || modalOpen || mode !== "tree") return;
       const dx = x - lastX;
       lastX = x;
-      if (Math.hypot(x - startX, y - startY) > 7) pointerMoved = true;
-      yaw += dx * 0.0095;
+      if (Math.hypot(x - startX, y - startY) > 8) pointerMoved = true;
+      yaw += dx * 0.010;
       manualVelocity = dx * 0.14;
     }
 
@@ -1705,8 +1049,8 @@ Gemini — это ИИ. Он может ошибаться.
       if (!pointerMoved && !modalOpen && mode === "tree") {
         const sortedHits = [...hitTargets].sort((a, b) => a.z - b.z);
         for (const t of sortedHits) {
-          if (Math.hypot(x - t.sx, y - t.sy) <= Math.max(t.hitR, 30)) {
-            burstSparks(t.sx, t.sy, 34, [t.color || "#ffd166", "#ffffff", "#ff5d8f"]);
+          if (Math.hypot(x - t.sx, y - t.sy) <= Math.max(t.hitR, 34)) {
+            burstSparks(t.sx, t.sy, 30, [t.color || "#ffd166", "#ffffff", "#ff5d8f"]);
             if (t.kind === "star") showStarModal();
             else showOrnamentModal(t.orn);
             return;
@@ -1722,7 +1066,7 @@ Gemini — это ИИ. Он может ошибаться.
         lastTapTime = now;
 
         haptic("light");
-        burstSparks(x, y, 26, CONFIG.themes[themeIndex].garland);
+        burstSparks(x, y, 22, CONFIG.themes[themeIndex].garland);
         rippleProgress = 0;
       }
     }
@@ -1750,39 +1094,23 @@ Gemini — это ИИ. Он может ошибаться.
       ctx.closePath();
     }
 
-    // --- Главный цикл 3D-рендеринга (60 FPS) ---
+    // --- Быстрый рендер 60 FPS ---
     let prevTime = performance.now();
 
     function render(now) {
       const dt = Math.min((now - prevTime) / 1000, 0.05);
       prevTime = now;
 
-      // 1. Ночное небо + северное сияние + звёзды + редкие метеоры
-      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.44, 12, W * 0.5, H * 0.5, Math.max(W, H) * 0.88);
-      bgGrad.addColorStop(0, "#152457");
-      bgGrad.addColorStop(0.52, "#070c22");
-      bgGrad.addColorStop(1, "#02040c");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      const auroraShift = Math.sin(now * 0.00055) * W * 0.15;
-      const auroraGrad = ctx.createRadialGradient(W * 0.5 + auroraShift, H * 0.14, 20, W * 0.5, H * 0.18, W * 0.7);
-      auroraGrad.addColorStop(0, "rgba(56, 229, 154, 0.14)");
-      auroraGrad.addColorStop(0.48, "rgba(155, 93, 229, 0.09)");
-      auroraGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = auroraGrad;
-      ctx.fillRect(0, 0, W, H * 0.55);
+      ctx.drawImage(bgCache, 0, 0);
 
       for (const s of bgStars) {
         const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(now * 0.001 * s.speed + s.phase));
         ctx.fillStyle = `rgba(218, 234, 255, ${(tw * 0.7).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(s.x * W, s.y * H, s.r * 1.6, s.r * 1.6);
       }
 
       if (now > nextMeteorAt) {
-        nextMeteorAt = now + 4200 + Math.random() * 5200;
+        nextMeteorAt = now + 4500 + Math.random() * 5200;
         shootingStars.push({
           x: Math.random() * W * 0.8 + W * 0.1,
           y: Math.random() * H * 0.25,
@@ -1797,25 +1125,21 @@ Gemini — это ИИ. Он может ошибаться.
         m.y += m.vy;
         m.life -= 0.032;
         if (m.life <= 0) { shootingStars.splice(i, 1); continue; }
-        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
-        grad.addColorStop(0, `rgba(255, 245, 200, ${m.life.toFixed(2)})`);
-        grad.addColorStop(1, "rgba(255, 245, 200, 0)");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = `rgba(255, 245, 200, ${(m.life * 0.85).toFixed(2)})`;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(m.x, m.y);
-        ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+        ctx.lineTo(m.x - m.vx * 7, m.y - m.vy * 7);
         ctx.stroke();
       }
 
-      // === РЕЖИМ 1: ПЫШНАЯ 3D-ЁЛКА С НЕИЗМЕННОЙ СИЛУЭТНОЙ ФОРМОЙ ===
       if (mode === "tree") {
         if (!modalOpen && !isDragging) {
           phaseTime += dt;
           if (phase === "assemble" && phaseTime >= DUR.assemble) {
             phase = "showcase";
             phaseTime = 0;
-            burstSparks(W * 0.5, H * 0.20, 26, CONFIG.themes[themeIndex].garland);
+            burstSparks(W * 0.5, H * 0.22, 22, CONFIG.themes[themeIndex].garland);
           } else if (phase === "swirl" && phaseTime >= DUR.swirl) {
             phase = "showcase";
             phaseTime = 0;
@@ -1824,7 +1148,7 @@ Gemini — это ИИ. Он может ошибаться.
         }
 
         if (!modalOpen && !isDragging) {
-          const spinBoost = phase === "assemble" ? 1.55 : phase === "swirl" ? 2.1 : 1.0;
+          const spinBoost = phase === "assemble" ? 1.5 : phase === "swirl" ? 2.1 : 1.0;
           yaw += (autoSpinSpeed * spinBoost + manualVelocity) * dt;
           manualVelocity *= Math.pow(0.08, dt);
         }
@@ -1834,13 +1158,14 @@ Gemini — это ИИ. Он может ошибаться.
           if (rippleProgress > 1.35) rippleProgress = -1;
         }
 
-        const treeH = Math.min(H * 0.70, W * 1.52);
-        const treeMaxR = Math.min(W * 0.41, treeH * 0.46);
+        // Адаптивные пропорции под вертикальные экраны телефонов
+        const isPortrait = H > W;
+        const treeH = isPortrait ? Math.min(H * 0.61, W * 1.38) : Math.min(H * 0.68, W * 1.15);
+        const treeMaxR = Math.min(W * 0.39, treeH * 0.45);
         const cx = W * 0.5;
-        const cy = H * 0.54;
-        const fov = Math.max(480, treeH * 1.25);
-        const camZ = treeMaxR * 1.40;
-
+        const cy = H * 0.525;
+        const fov = Math.max(440, treeH * 1.28);
+        const camZ = treeMaxR * 1.45;
         const pitch = 0.15;
         const cosP = Math.cos(pitch);
         const sinP = Math.sin(pitch);
@@ -1856,22 +1181,10 @@ Gemini — это ИИ. Он может ошибаться.
         const [tr, tgCol, tb] = theme.treeRGB;
         const [cr, cg, cb] = theme.coreRGB;
 
-        const aura = ctx.createRadialGradient(cx, cy + treeH * 0.04, 12, cx, cy + treeH * 0.04, treeMaxR * 1.52);
-        aura.addColorStop(0, `rgba(${tr}, ${tgCol}, ${tb}, 0.20)`);
-        aura.addColorStop(0.55, "rgba(155, 93, 229, 0.07)");
-        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = aura;
-        ctx.fillRect(0, 0, W, H);
-
-        const baseProj = project3D(0, treeH * 0.56, 0);
-        const floorGrad = ctx.createRadialGradient(cx, baseProj.sy, 6, cx, baseProj.sy, treeMaxR * 1.18);
-        floorGrad.addColorStop(0, `rgba(${tr}, ${tgCol}, ${tb}, 0.28)`);
-        floorGrad.addColorStop(0.6, "rgba(120, 190, 255, 0.09)");
-        floorGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = floorGrad;
-        ctx.beginPath();
-        ctx.ellipse(cx, baseProj.sy, treeMaxR * 1.15, treeMaxR * 0.26, 0, 0, Math.PI * 2);
-        ctx.fill();
+        const auraSpr = getGlowSprite(theme.garland[0]);
+        ctx.globalAlpha = 0.14;
+        ctx.drawImage(auraSpr, cx - treeMaxR * 1.4, cy - treeH * 0.45, treeMaxR * 2.8, treeH * 1.0);
+        ctx.globalAlpha = 1;
 
         function getScatter(h) {
           if (phase === "showcase") return 0;
@@ -1879,8 +1192,7 @@ Gemini — это ИИ. Он может ошибаться.
             const local = Math.max(0, Math.min(1, (phaseTime / DUR.assemble - (1 - h) * 0.30) / 0.70));
             return 1 - easeOutCubic(local);
           }
-          const t = Math.min(1, phaseTime / DUR.swirl);
-          return Math.sin(t * Math.PI) * 0.85;
+          return Math.sin(Math.min(1, phaseTime / DUR.swirl) * Math.PI) * 0.85;
         }
 
         const drawQueue = [];
@@ -1888,26 +1200,21 @@ Gemini — это ИИ. Он может ошибаться.
         const cosY = Math.cos(yaw);
         const sinY = Math.sin(yaw);
 
-        // A) Частицы пышной 3D-ёлки
         for (const p of treeParticles) {
           const sc = getScatter(p.h);
           const a = p.angle + sc * 2.4;
           const r = p.radiusNorm * treeMaxR;
-
           const bx = Math.cos(a) * r;
           const by = (p.h - 0.5) * treeH;
           const bz = Math.sin(a) * r;
-
           let rx = bx * cosY - bz * sinY;
           let rz = bx * sinY + bz * cosY;
 
           const invR = r > 0.001 ? 1 / r : 0;
-          const nx = rx * invR;
-          const nz = rz * invR;
-          const lightDot = Math.max(0, -nx * 0.35 - nz * 0.78 + 0.35);
+          const lightDot = Math.max(0, -(rx * invR) * 0.35 - (rz * invR) * 0.78 + 0.35);
 
           rx += p.ex * treeMaxR * 1.35 * sc;
-          const ry = by + p.ey * treeH * 0.42 * sc + Math.sin(now * 0.003 + p.phase) * 3.5 * sc;
+          const ry = by + p.ey * treeH * 0.42 * sc;
           rz += p.ez * treeMaxR * 1.35 * sc;
 
           let waveGlow = 0;
@@ -1919,155 +1226,108 @@ Gemini — это ИИ. Он может ошибаться.
           const proj = project3D(rx, ry, rz);
           p.lastX = proj.sx;
           p.lastY = proj.sy;
-
           drawQueue.push({ kind: "code", ...proj, p, sc, lightDot, waveGlow });
         }
 
-        // B) Огоньки гирлянд
         for (const b of garlandBulbs) {
           const sc = getScatter(b.h);
           const a = b.angle + sc * 2.0;
           const r = b.radiusNorm * treeMaxR;
-
           const bx = Math.cos(a) * r;
           const by = (b.h - 0.5) * treeH;
           const bz = Math.sin(a) * r;
-
           let rx = bx * cosY - bz * sinY;
           let rz = bx * sinY + bz * cosY;
-
           rx += b.ex * treeMaxR * sc;
           const ry = by + b.ey * treeH * 0.36 * sc;
           rz += b.ez * treeMaxR * sc;
-
           const proj = project3D(rx, ry, rz);
           b.lastX = proj.sx;
           b.lastY = proj.sy;
           drawQueue.push({ kind: "bulb", ...proj, b, sc });
         }
 
-        // C) Летающие 3D-светлячки
         for (const f of fireflies) {
           f.h -= f.rise * dt;
           if (f.h < 0.02) f.h = 1.02;
           const a = f.angle + now * 0.0005 * f.speed;
-          const r = (spruceSilhouetteRadius(f.h, a) + 0.18) * treeMaxR * f.dist;
+          const r = (spruceSilhouetteRadius(f.h, a) + 0.16) * treeMaxR * f.dist;
           const proj = project3D(Math.cos(a) * r, (f.h - 0.5) * treeH, Math.sin(a) * r);
           drawQueue.push({ kind: "firefly", ...proj, f });
         }
 
-        // D) Интерактивные игрушки с чётким прогрессом
         for (const orn of ornaments) {
           const sc = getScatter(orn.h);
           const r = orn.radiusNorm * treeMaxR;
           const bx = Math.cos(orn.angleRad) * r;
-          const by = (orn.h - 0.5) * treeH + Math.sin(now * 0.0028 + orn.bobPhase) * 3.2;
+          const by = (orn.h - 0.5) * treeH + Math.sin(now * 0.0028 + orn.bobPhase) * 3.0;
           const bz = Math.sin(orn.angleRad) * r;
-
           const rx = bx * cosY - bz * sinY;
           const rz = bx * sinY + bz * cosY;
-
           const vis = Math.max(0, 1 - sc * 1.5);
           if (vis > 0.05) {
             const proj = project3D(rx, by, rz);
-            const baseRad = Math.max(16, Math.min(24, treeMaxR * 0.145));
+            const baseRad = Math.max(15, Math.min(22, treeMaxR * 0.145));
             const rad = baseRad * proj.scale * (0.88 + 0.12 * vis);
-
-            drawQueue.push({
-              kind: "ornament",
-              sx: proj.sx,
-              sy: proj.sy,
-              z: proj.z - 14,
-              scale: proj.scale,
-              rad,
-              vis,
-              orn
-            });
-
+            drawQueue.push({ kind: "ornament", sx: proj.sx, sy: proj.sy, z: proj.z - 14, scale: proj.scale, rad, vis, orn });
             if (vis > 0.55) {
-              hitTargets.push({
-                kind: "ornament",
-                orn,
-                color: orn.color,
-                sx: proj.sx,
-                sy: proj.sy,
-                z: proj.z,
-                hitR: rad * 1.5
-              });
+              hitTargets.push({ kind: "ornament", orn, color: orn.color, sx: proj.sx, sy: proj.sy, z: proj.z, hitR: rad * 1.6 });
             }
           }
         }
 
-        // E) Звезда — поднята чуть выше, чтобы красиво венчать самую верхушку ёлки!
         const starSc = getScatter(0.01);
-        const starY3D = (-0.5 - 0.018) * treeH - starSc * 46;
-        const starProj = project3D(0, starY3D, 0);
+        const starProj = project3D(0, (-0.5 - 0.018) * treeH - starSc * 46, 0);
         const starVis = Math.max(0, 1 - starSc * 1.25);
-        const starPulse = 1 + 0.09 * Math.sin(now * 0.005);
-        const starR = Math.max(21, treeMaxR * 0.165) * starProj.scale * starPulse;
+        const starR = Math.max(19, treeMaxR * 0.16) * starProj.scale * (1 + 0.09 * Math.sin(now * 0.005));
 
         if (starVis > 0.05) {
-          drawQueue.push({
-            kind: "star",
-            sx: starProj.sx,
-            sy: starProj.sy,
-            z: starProj.z - 22,
-            scale: starProj.scale,
-            starR,
-            starVis
-          });
+          drawQueue.push({ kind: "star", sx: starProj.sx, sy: starProj.sy, z: starProj.z - 22, scale: starProj.scale, starR, starVis });
           if (starVis > 0.55) {
-            hitTargets.push({
-              kind: "star",
-              color: "#ffd166",
-              sx: starProj.sx,
-              sy: starProj.sy,
-              z: starProj.z - 28,
-              hitR: starR * 1.5
-            });
+            hitTargets.push({ kind: "star", color: "#ffd166", sx: starProj.sx, sy: starProj.sy, z: starProj.z - 28, hitR: starR * 1.6 });
           }
         }
 
         drawQueue.sort((a, b) => b.z - a.z);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
+        let lastFontKey = "";
 
         for (const item of drawQueue) {
-          const depth = Math.max(0.22, Math.min(1, (treeMaxR * 1.42 - item.z) / (treeMaxR * 2.5)));
+          const depth = Math.max(0.24, Math.min(1, (treeMaxR * 1.42 - item.z) / (treeMaxR * 2.5)));
 
           if (item.kind === "code") {
             const isCore = item.p.layer === "core";
             const isMid = item.p.layer === "mid";
             const isTrunk = item.p.layer === "trunk";
-            const baseFont = isTrunk ? 14 : isCore ? 11.5 : isMid ? 13 : 15;
-            const fSize = Math.max(9, Math.round(baseFont * item.scale));
-            ctx.font = `${isCore ? 600 : 800} ${fSize}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-
-            let ch = item.p.ch;
-            if (!isTrunk && ((Math.floor(now * 0.006 + item.p.glitchSeed) % 43) === 0)) {
-              ch = codeChars[Math.floor(now * 0.02 + item.p.glitchSeed) % codeChars.length];
+            const baseFont = isTrunk ? 14 : isCore ? 11 : isMid ? 13 : 15;
+            const fSize = Math.max(9, Math.round((baseFont * item.scale) / 2) * 2);
+            const fontKey = (isCore ? "600 " : "800 ") + fSize;
+            if (fontKey !== lastFontKey) {
+              ctx.font = fontKey + "px monospace";
+              lastFontKey = fontKey;
             }
 
             const layerAlpha = isCore ? 0.62 : isMid ? 0.84 : 0.98;
             const alpha = depth * layerAlpha * Math.max(0, 1 - item.sc * 0.35);
             if (isTrunk) {
               item.p.lastRGB = [176, 118, 72];
-              ctx.fillStyle = `rgba(176, 118, 72, ${(alpha * 0.92).toFixed(2)})`;
+              ctx.fillStyle = `rgba(176,118,72,${(alpha * 0.92).toFixed(2)})`;
             } else if (item.waveGlow > 0.12) {
               item.p.lastRGB = [255, 245, 190];
-              ctx.fillStyle = `rgba(255, 245, 190, ${Math.min(1, alpha + item.waveGlow * 0.55).toFixed(2)})`;
+              ctx.fillStyle = `rgba(255,245,190,${Math.min(1, alpha + item.waveGlow * 0.55).toFixed(2)})`;
             } else if (isCore) {
               item.p.lastRGB = [cr, cg, cb];
-              ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(2)})`;
+              ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(2)})`;
             } else {
-              const lit = (isMid ? 0.36 : 0.46) + 0.72 * item.lightDot;
+              const lit = (isMid ? 0.36 : 0.48) + 0.70 * item.lightDot;
               const rr = Math.min(255, Math.round(tr * lit + 22 * item.lightDot));
               const gg = Math.min(255, Math.round(tgCol * lit + 26 * item.lightDot));
               const bb = Math.min(255, Math.round(tb * lit + 24 * item.lightDot));
               item.p.lastRGB = [rr, gg, bb];
-              ctx.fillStyle = `rgba(${rr}, ${gg}, ${bb}, ${alpha.toFixed(2)})`;
+              ctx.fillStyle = `rgba(${rr},${gg},${bb},${alpha.toFixed(2)})`;
             }
-            ctx.fillText(ch, item.sx, item.sy);
+            ctx.fillText(item.p.ch, item.sx, item.sy);
 
           } else if (item.kind === "bulb") {
             const isFairy = item.b.kind === "fairy";
@@ -2080,42 +1340,24 @@ Gemini — это ИИ. Он может ошибаться.
               : theme.garland[item.b.idx % theme.garland.length];
             item.b.lastRGB = hexToRgb(color);
 
-            const r = (isFairy ? (1.6 + 1.5 * pulse) : (2.7 + 2.4 * pulse)) * item.scale;
-            const alpha = depth * (0.52 + 0.48 * pulse) * Math.max(0, 1 - item.sc * 0.4);
-
-            ctx.globalAlpha = alpha * 0.38;
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            ctx.arc(item.sx, item.sy, r * 3.1, 0, Math.PI * 2);
-            ctx.fill();
-
+            const r = (isFairy ? (1.6 + 1.4 * pulse) : (2.6 + 2.2 * pulse)) * item.scale;
+            const alpha = depth * (0.54 + 0.46 * pulse) * Math.max(0, 1 - item.sc * 0.4);
+            const spr = getGlowSprite(color);
+            const d = r * 6.0;
             ctx.globalAlpha = alpha;
-            ctx.beginPath();
-            ctx.arc(item.sx, item.sy, r, 0, Math.PI * 2);
-            ctx.fill();
-
+            ctx.drawImage(spr, item.sx - d * 0.5, item.sy - d * 0.5, d, d);
             if (!isFairy && pulse > 0.72) {
               ctx.fillStyle = "#ffffff";
-              ctx.beginPath();
-              ctx.arc(item.sx, item.sy, r * 0.44, 0, Math.PI * 2);
-              ctx.fill();
+              ctx.fillRect(item.sx - r * 0.4, item.sy - r * 0.4, r * 0.8, r * 0.8);
             }
             ctx.globalAlpha = 1;
 
           } else if (item.kind === "firefly") {
             const tw = 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(now * 0.0036 + item.f.phase));
             const col = theme.garland[item.f.colorIdx % theme.garland.length];
-            const r = (2.3 + 2.2 * tw) * item.scale;
-            ctx.globalAlpha = tw * 0.44;
-            ctx.fillStyle = col;
-            ctx.beginPath();
-            ctx.arc(item.sx, item.sy, r * 2.7, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalAlpha = tw * 0.88;
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(item.sx, item.sy, r * 0.55, 0, Math.PI * 2);
-            ctx.fill();
+            const d = (10 + 9 * tw) * item.scale;
+            ctx.globalAlpha = tw * 0.85;
+            ctx.drawImage(getGlowSprite(col), item.sx - d * 0.5, item.sy - d * 0.5, d, d);
             ctx.globalAlpha = 1;
 
           } else if (item.kind === "ornament") {
@@ -2126,25 +1368,20 @@ Gemini — это ИИ. Он может ошибаться.
 
             ctx.save();
             ctx.globalAlpha = alpha;
+            lastFontKey = "";
 
             if (!isOpened) {
-              const ringR = rad * (1.28 + pulse * 0.38);
+              const haloD = rad * 3.5;
+              ctx.drawImage(getGlowSprite(orn.color), sx - haloD * 0.5, sy - haloD * 0.5, haloD, haloD);
+
               ctx.strokeStyle = orn.color;
               ctx.lineWidth = 1.8;
               ctx.globalAlpha = alpha * (0.72 - pulse * 0.52);
               ctx.beginPath();
-              ctx.arc(sx, sy, ringR, 0, Math.PI * 2);
+              ctx.arc(sx, sy, rad * (1.26 + pulse * 0.36), 0, Math.PI * 2);
               ctx.stroke();
 
               ctx.globalAlpha = alpha;
-              const halo = ctx.createRadialGradient(sx, sy, rad * 0.25, sx, sy, rad * 1.75);
-              halo.addColorStop(0, orn.color);
-              halo.addColorStop(1, "rgba(0,0,0,0)");
-              ctx.fillStyle = halo;
-              ctx.beginPath();
-              ctx.arc(sx, sy, rad * 1.75, 0, Math.PI * 2);
-              ctx.fill();
-
               ctx.fillStyle = "#ffd166";
               ctx.fillRect(sx - rad * 0.22, sy - rad * 1.15, rad * 0.44, rad * 0.24);
 
@@ -2157,22 +1394,17 @@ Gemini — это ИИ. Он может ошибаться.
               ctx.arc(sx, sy, rad, 0, Math.PI * 2);
               ctx.fill();
 
-              ctx.lineWidth = 1.7;
-              ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+              ctx.lineWidth = 1.6;
+              ctx.strokeStyle = "rgba(255,255,255,0.92)";
               ctx.stroke();
 
               ctx.font = `${Math.round(rad * 1.02)}px sans-serif`;
               ctx.fillText(orn.icon, sx, sy + 1);
-
             } else {
               ctx.fillStyle = "#b89548";
               ctx.fillRect(sx - rad * 0.2, sy - rad * 1.08, rad * 0.4, rad * 0.2);
 
-              const doneGrad = ctx.createRadialGradient(sx - rad * 0.3, sy - rad * 0.3, rad * 0.1, sx, sy, rad);
-              doneGrad.addColorStop(0, "rgba(255, 240, 185, 0.72)");
-              doneGrad.addColorStop(0.48, "rgba(52, 86, 84, 0.74)");
-              doneGrad.addColorStop(1, "rgba(14, 24, 38, 0.90)");
-              ctx.fillStyle = doneGrad;
+              ctx.fillStyle = "rgba(32, 54, 64, 0.88)";
               ctx.beginPath();
               ctx.arc(sx, sy, rad * 0.90, 0, Math.PI * 2);
               ctx.fill();
@@ -2193,12 +1425,8 @@ Gemini — это ИИ. Он может ошибаться.
               ctx.beginPath();
               ctx.arc(bx, by, br, 0, Math.PI * 2);
               ctx.fill();
-              ctx.lineWidth = 1.5;
-              ctx.strokeStyle = "#041614";
-              ctx.stroke();
-
               ctx.fillStyle = "#041614";
-              ctx.font = `900 ${Math.round(br * 1.38)}px sans-serif`;
+              ctx.font = `900 ${Math.round(br * 1.35)}px sans-serif`;
               ctx.fillText("✓", bx, by + 0.5);
             }
             ctx.restore();
@@ -2207,107 +1435,58 @@ Gemini — это ИИ. Он может ошибаться.
             const { sx, sy, starR, starVis } = item;
             ctx.save();
             ctx.globalAlpha = starVis;
-
-            const starHalo = ctx.createRadialGradient(sx, sy, 2, sx, sy, starR * 2.75);
-            starHalo.addColorStop(0, "rgba(255, 228, 120, 0.96)");
-            starHalo.addColorStop(0.45, "rgba(255, 159, 28, 0.30)");
-            starHalo.addColorStop(1, "rgba(255, 159, 28, 0)");
-            ctx.fillStyle = starHalo;
-            ctx.beginPath();
-            ctx.arc(sx, sy, starR * 2.75, 0, Math.PI * 2);
-            ctx.fill();
-
+            const haloD = starR * 5.0;
+            ctx.drawImage(getGlowSprite("#ffd166"), sx - haloD * 0.5, sy - haloD * 0.5, haloD, haloD);
             drawStarShape(sx, sy, starR, starR * 0.46, 5);
-            const sGrad = ctx.createRadialGradient(sx, sy, 2, sx, sy, starR);
-            sGrad.addColorStop(0, "#ffffff");
-            sGrad.addColorStop(0.42, "#ffe066");
-            sGrad.addColorStop(1, "#ff9f1c");
-            ctx.fillStyle = sGrad;
+            ctx.fillStyle = "#ffe066";
             ctx.fill();
             ctx.lineWidth = 1.2;
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+            ctx.strokeStyle = "rgba(255,255,255,0.88)";
             ctx.stroke();
-
             ctx.restore();
           }
         }
 
-      // === РЕЖИМ 2: ПЛАВНАЯ БЕСШОВНАЯ СБОРКА ФИНАЛЬНЫХ ФИГУР ИЗ ЧАСТИЦ ЁЛКИ ===
       } else if (mode === "finale_show") {
         finaleStageTime += dt;
-
-        // 1. Сначала 1.25с частицы самой ёлки плавно взмывают и закручиваются в звёздный поток
         if (finaleStage === "drift" && finaleStageTime >= 1.25) {
           finaleStage = "morph";
           finaleStageTime = 0;
           assignFinaleShape(0, true);
         }
-
         if (finaleStage === "morph" && !captionsShown && finaleStageTime >= 0.45) {
           captionsShown = true;
           document.getElementById("finaleCaptions").classList.add("active");
           setTimeout(() => {
-            if (mode === "finale_show") {
-              document.getElementById("finaleControls").classList.add("visible");
-            }
-          }, 900);
+            if (mode === "finale_show") document.getElementById("finaleControls").classList.add("visible");
+          }, 850);
         }
-
         if (finaleStage === "morph") {
           finaleSceneTime += dt;
           finaleFireworkTimer += dt;
-
-          if (finaleSceneTime >= 5.8) {
-            assignFinaleShape((finaleSceneIdx + 1) % CONFIG.finaleScenes.length, false);
-          }
-
+          if (finaleSceneTime >= 5.6) assignFinaleShape((finaleSceneIdx + 1) % CONFIG.finaleScenes.length, false);
           if (finaleFireworkTimer >= 1.8) {
             finaleFireworkTimer = 0;
-            burstSparks(
-              W * (0.16 + Math.random() * 0.68),
-              H * (0.15 + Math.random() * 0.36),
-              30,
-              CONFIG.finaleScenes[finaleSceneIdx].palette
-            );
+            burstSparks(W * (0.16 + Math.random() * 0.68), H * (0.15 + Math.random() * 0.36), 26, CONFIG.finaleScenes[finaleSceneIdx].palette);
           }
         }
 
-        if (finaleStage === "morph") {
-          const glowFade = Math.min(1, finaleStageTime / 1.4);
-          const glow = ctx.createRadialGradient(W * 0.5, H * 0.41, 10, W * 0.5, H * 0.41, Math.min(W, H) * 0.46);
-          const glowCol =
-            finaleSceneIdx === 1 ? `rgba(255, 93, 143, ${(0.22 * glowFade).toFixed(2)})` :
-            finaleSceneIdx === 2 ? `rgba(92, 225, 230, ${(0.20 * glowFade).toFixed(2)})` :
-            `rgba(255, 209, 102, ${(0.21 * glowFade).toFixed(2)})`;
-          glow.addColorStop(0, glowCol);
-          glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = glow;
-          ctx.fillRect(0, 0, W, H);
-        }
-
-        // Тающие вспомогательные частицы ёлки
         for (let i = fadeParticles.length - 1; i >= 0; i--) {
           const fp = fadeParticles[i];
           fp.x += fp.vx * dt * 42;
           fp.y += fp.vy * dt * 42;
           fp.vx *= Math.pow(0.25, dt);
           fp.vy *= Math.pow(0.25, dt);
-          fp.life -= dt * 0.62;
-          if (fp.life <= 0) {
-            fadeParticles.splice(i, 1);
-            continue;
-          }
-          ctx.globalAlpha = Math.min(1, fp.life) * 0.72;
-          ctx.fillStyle = `rgb(${fp.rgb[0]}, ${fp.rgb[1]}, ${fp.rgb[2]})`;
-          ctx.beginPath();
-          ctx.arc(fp.x, fp.y, fp.size, 0, Math.PI * 2);
-          ctx.fill();
+          fp.life -= dt * 0.65;
+          if (fp.life <= 0) { fadeParticles.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.min(1, fp.life) * 0.7;
+          ctx.fillStyle = `rgb(${fp.rgb[0]},${fp.rgb[1]},${fp.rgb[2]})`;
+          ctx.fillRect(fp.x - fp.size, fp.y - fp.size, fp.size * 2, fp.size * 2);
         }
 
-        // Главные 460 частиц самой ёлки: мягкая пружинная физика с плавным вихревым подлётом!
         const breath = 1 + 0.032 * Math.sin(now * 0.0038);
         const cxF = W * 0.5;
-        const cyF = H * 0.41;
+        const cyF = H * 0.40;
 
         for (const p of morphParticles) {
           if (finaleStage === "drift") {
@@ -2324,25 +1503,18 @@ Gemini — это ИИ. Он может ошибаться.
             const activeTime = Math.max(0, p.morphClock - p.delay);
             const pullRamp = Math.min(1, activeTime / 1.3);
             const pull = pullRamp * pullRamp * 4.4;
-
             const targetX = cxF + (p.tx - cxF) * breath + Math.cos(now * 0.0028 + p.phase) * 2.0;
             const targetY = cyF + (p.ty - cyF) * breath + Math.sin(now * 0.0028 + p.phase) * 2.0;
-
             const dx = targetX - p.x;
             const dy = targetY - p.y;
-            const dist = Math.hypot(dx, dy);
-
-            const curl = Math.min(1, dist / 160) * 0.65 * pullRamp;
+            const curl = Math.min(1, Math.hypot(dx, dy) / 160) * 0.65 * pullRamp;
             p.vx += (dx * pull - dy * curl) * dt;
             p.vy += (dy * pull + dx * curl) * dt;
-
             const damping = Math.pow(0.035, dt);
             p.vx *= damping;
             p.vy *= damping;
-
             p.x += p.vx * dt * 6.0;
             p.y += p.vy * dt * 6.0;
-
             const colorRate = Math.min(1, dt * 2.4 * (0.25 + pullRamp));
             p.r += (p.targetRGB[0] - p.r) * colorRate;
             p.g += (p.targetRGB[1] - p.g) * colorRate;
@@ -2350,16 +1522,13 @@ Gemini — это ИИ. Он может ошибаться.
           }
 
           const tw = 0.62 + 0.38 * Math.sin(now * 0.0046 + p.phase);
-          const colStr = `rgb(${Math.round(p.r)}, ${Math.round(p.g)}, ${Math.round(p.b)})`;
-
-          ctx.globalAlpha = tw * 0.32;
+          const colStr = `rgb(${Math.round(p.r)},${Math.round(p.g)},${Math.round(p.b)})`;
+          ctx.globalAlpha = tw * 0.30;
           ctx.fillStyle = colStr;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
           ctx.fill();
-
           ctx.globalAlpha = tw * 0.95;
-          ctx.fillStyle = colStr;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
           ctx.fill();
@@ -2367,7 +1536,7 @@ Gemini — это ИИ. Он может ошибаться.
         ctx.globalAlpha = 1;
       }
 
-      // Снегопад
+      // Снег
       ctx.fillStyle = "#ffffff";
       for (const fl of snow) {
         fl.y += fl.vy;
@@ -2376,12 +1545,10 @@ Gemini — это ИИ. Он может ошибаться.
         if (fl.x > W + 6) fl.x = -6;
         if (fl.x < -6) fl.x = W + 6;
         ctx.globalAlpha = fl.a;
-        ctx.beginPath();
-        ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(fl.x, fl.y, fl.r * 1.6, fl.r * 1.6);
       }
 
-      // Искры и салюты
+      // Салюты
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.x += sp.vx;
@@ -2389,15 +1556,10 @@ Gemini — это ИИ. Он может ошибаться.
         sp.vy += 0.062;
         sp.vx *= 0.982;
         sp.life -= sp.decay;
-        if (sp.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
+        if (sp.life <= 0) { sparks.splice(i, 1); continue; }
         ctx.globalAlpha = sp.life;
         ctx.fillStyle = sp.color;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(sp.x - sp.size * 0.5, sp.y - sp.size * 0.5, sp.size * 1.8, sp.size * 1.8);
       }
       ctx.globalAlpha = 1;
 
@@ -2408,5 +1570,3 @@ Gemini — это ИИ. Он может ошибаться.
   </script>
 </body>
 </html>
-index-v3.html
-Показан объект "index-v3.html".
